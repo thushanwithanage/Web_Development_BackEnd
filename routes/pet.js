@@ -7,6 +7,8 @@ const pet = require("../models/pet");
 const router = express.Router();
 router.use(cors());
 
+const verifyToken = require("../middlewares/auth/tokenverifier");
+
 router.get("/", async (req, res) => 
 {
     try 
@@ -60,7 +62,7 @@ router.get("/:id", async (req, res) =>
     }
 });
 
-router.post("/", async (req, res) => 
+router.post("/", verifyToken, async (req, res) => 
 {
     const { petname, petdescription, pettype } = req.body;
     if (!petname || !petdescription || !pettype) 
@@ -86,7 +88,7 @@ router.post("/", async (req, res) =>
     }
 });
 
-router.put("/:id", async (req, res) => 
+router.put("/:id", verifyToken, async (req, res) => 
 {
     const { petname, petdescription, pettype } = req.body;
 
@@ -125,7 +127,7 @@ router.put("/:id", async (req, res) =>
     }
 });
 
-router.delete("/:id", async (req, res) => 
+router.delete("/:id", verifyToken, async (req, res) => 
 {
     const { id } = req.params;
 
@@ -168,7 +170,7 @@ router.get("/types/count", async (req, res) =>
     }
 });
 
-router.post("/email", async (req, res) => 
+router.post("/email", verifyToken, async (req, res) => 
 {
     try 
     {  
