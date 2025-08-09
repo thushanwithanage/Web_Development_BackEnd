@@ -212,8 +212,7 @@ router.post("/email", verifyToken, async (req, res) =>
     } 
     catch (e) 
     {
-        console.log(e);
-        return res.status(500).send("Error: " + e.message);
+        return res.status(500).send({ error : e.message });
     }
   });
 
