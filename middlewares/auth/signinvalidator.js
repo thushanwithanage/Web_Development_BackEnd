@@ -7,7 +7,7 @@ function validateEmail(email)
 
 module.exports = function signinvalidator(req, res, next)
 {
-    if(!req.body.email || !validateEmail(req.body.email)){
+    if(!req.body.email){
         return res.status(400).send({ error : "Please enter email address." });
     }
 
