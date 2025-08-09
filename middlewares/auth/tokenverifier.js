@@ -11,11 +11,14 @@ module.exports = function verifyToken(req, res, next)
 
     jwt.verify(token, process.env.SECRET_KEY, (err, decoded) => {
         if (err) {
+                        console.log("Error is here");
             return res.status(401).send({ error : "Access denied" });
         }
 
         if (!decoded.isAdmin) {
+            console.log("No Error is here");
             return res.status(403).send({ error : "Access denied" });
+
         }
         next();
     });

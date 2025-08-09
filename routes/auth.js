@@ -3,14 +3,12 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const cookieParser = require("cookie-parser");
 
 const User = require("../models/user");
 
 const router = express.Router();
 router.use(cors());
 router.use(express.json());
-router.use(cookieParser()); // Middleware to parse cookies
 
 const signinValidator = require("../middlewares/auth/signinvalidator");
 const signupValidator = require("../middlewares/auth/signupvalidator");

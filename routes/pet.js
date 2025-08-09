@@ -127,14 +127,14 @@ router.put("/:id", verifyToken, async (req, res) =>
     }
 });
 
-router.delete("/:id", verifyToken, async (req, res) => 
+router.delete("/:id", async (req, res) => 
 {
     const { id } = req.params;
 
     try 
     {
         const deletedPet = await pet.findByIdAndDelete(id);
-
+        
         if (!deletedPet) 
         {
             return res.status(404).send("Pet not found");
@@ -212,6 +212,7 @@ router.post("/email", verifyToken, async (req, res) =>
     } 
     catch (e) 
     {
+        console.log(e);
         return res.status(500).send("Error: " + e.message);
     }
   });

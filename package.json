@@ -7,7 +7,7 @@
   "devDependencies": {
     "eslint": "^8.21.0",
     "jest": "^29.7.0",
-    "supertest": "^7.1.0"
+    "supertest": "^7.1.4"
   },
   "eslintConfig": {},
   "scripts": {
@@ -19,7 +19,6 @@
   "dependencies": {
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.2",
-    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "dotenv": "^16.6.1",
     "express": "^4.21.2",
