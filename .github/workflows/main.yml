@@ -21,10 +21,10 @@ jobs:
 
       - name: Install dependencies
         run: npm install
-        working-directory: Back_end
+        working-directory: Web_Development_BackEnd
 
       - name: Run unit tests
         run: npm test
-        working-directory: Back_end
+        working-directory: Web_Development_BackEnd
         env:
           SECRET_KEY: bonney_thushan
