@@ -7,6 +7,9 @@ const { body, validationResult } = require('express-validator');
 
 const User = require("../models/user");
 
+const logger = require('../utils/logger');
+
+
 dotenv.config();
 
 const router = express.Router();
@@ -23,6 +26,7 @@ router.post("/", [
   try {
     const user = await User.findOne({ email: req.body.email });
     if (!user) {
+      logger.warn(`User account not found : ${req.body.email}`);
       return res.status(400).send({ error: "User account not found" });
     }
 
@@ -32,6 +36,7 @@ router.post("/", [
 
     const isPasswordCorrect = await bcrypt.compare(req.body.password, user.password);
     if (!isPasswordCorrect) {
+      logger.warn(`Invalid credentials for user account : ${req.body.email}`);
       return res.status(400).send({ error: "Invalid credentials" });
     }
 
@@ -80,6 +85,7 @@ router.post("/signup", [
 
     user = await user.save();
     if (!user._id) {
+      logger.warn(`Data insettion failed for user account : ${req.body.email}`);
       return res.status(400).send({ error: "Data insertion failed" });
     }
 
@@ -109,6 +115,7 @@ router.put("/failedlogin", async (req, res) => {
 
     let user = await User.findOne({ email: req.body.email });
     if (!user) {
+      logger.warn(`User account not found : ${req.body.email}`);
       return res.status(400).send({ error: "User account not found" });
     }
 
@@ -131,6 +138,7 @@ router.put("/failedlogin", async (req, res) => {
     );
 
     if (!updatedUser) {
+      logger.warn(`User account not found : ${user.email}`);
       return res.status(404).send("User not found");
     }
 
