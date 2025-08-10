@@ -202,7 +202,7 @@ router.post("/email", verifyToken, async (req, res) =>
       {
         if (error) 
         {
-          return res.status(400).send("Failed to send email to admin");
+          return res.status(400).send("Failed to send email");
         } 
         else 
         {
