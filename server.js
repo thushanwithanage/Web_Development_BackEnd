@@ -18,7 +18,7 @@ app.use(cors(corsConfig));
 app.use(express.json());
 
 app.get("/", (req, res) => {
-    res.send("Welcome to the Pet Management System API");
+    res.send("Welcome to the Pet Management System API-endpoint");
 });
 
 app.use("/user", user);
