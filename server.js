@@ -17,6 +17,10 @@ const pet = require("./routes/pet");
 app.use(cors(corsConfig));
 app.use(express.json());
 
+app.get("/", (req, res) => {
+    res.send("Welcome to the Pet Management System API");
+});
+
 app.use("/user", user);
 app.use("/auth", auth);
 app.use("/pet", pet);
