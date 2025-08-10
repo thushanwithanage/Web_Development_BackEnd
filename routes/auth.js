@@ -21,6 +21,10 @@ router.post("/", signinValidator, async (req, res) => {
       return res.status(400).send({ error : "User account not found" });
     }
 
+    if(user.accountLocked) {
+      return res.status(403).send({ error : "Account is locked due to multiple failed login attempts. Please contact admin." });
+    }
+
     const hash = await bcrypt.compare(req.body.password, user.password);
 
     if (!hash) {
@@ -55,16 +59,14 @@ router.post("/signup", signupValidator, async (req, res) => {
     {
       return res.status(400).send({ error : "User account already exists. Please Signin to continue" });
     }
-    console.log(req.body.password);
 
-    const salt = await bcrypt.genSalt(20);
+    const salt = await bcrypt.genSalt(10);
     const hash = await bcrypt.hash(req.body.password, salt);
 
     user = new User({
       uname: req.body.uname,
       email: req.body.email,
       password: hash,
-      isAdmin: false,
     });
 
     user = await user.save();
@@ -89,6 +91,43 @@ router.post("/signup", signupValidator, async (req, res) => {
     console.log("Error : " + e.message);
     return res.status(500).send({ error : e.message });
   }
+});
+
+router.put("/failedlogin", async (req, res) => {
+    let user = await User.findOne({ email: req.body.email });
+
+    if (!user) 
+    {
+      return res.status(400).send({ error : "User account not found" });
+    }
+
+    if(user.failedLoginAttempts <= 2)
+    {
+      user.failedLoginAttempts += 1;
+    }
+    
+    if(user.failedLoginAttempts == 3)
+    {
+      user.accountLocked = true
+    }
+
+    const updatedUser = await User.findByIdAndUpdate(
+                user.id,
+                {
+                    $set: 
+                    {
+                        failedLoginAttempts: user.failedLoginAttempts,
+                        accountLocked: user.accountLocked
+                    }
+                }
+                );
+    
+            if (!updatedUser) 
+            {
+                return res.status(404).send("User not found");
+            }
+    
+            return res.status(204).send({failedLoginAttempts: user.failedLoginAttempts});
 });
 
 module.exports = router;

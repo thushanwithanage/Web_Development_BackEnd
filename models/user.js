@@ -12,7 +12,16 @@ const userSchema = new mongoose.Schema({
         type: String
     },
     isAdmin: {
-        type: Boolean
+        type: Boolean,
+        default: false
+    },
+    failedLoginAttempts: {
+        type: Number,
+        default: 0
+    },
+    accountLocked: {
+        type: Boolean,
+        default: false
     }
 });
 
